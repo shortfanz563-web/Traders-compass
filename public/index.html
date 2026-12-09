@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Traders Compass</title>
+<meta name="description" content="Pick a company size, open any share to see its chart, technicals, financials and news, size a trade, and talk it through with a plain-English guide. Free general information, not financial advice.">
+<meta property="og:title" content="Traders Compass">
+<meta property="og:description" content="Free trading research: charts, company data, a position size tool and a plain-English guide.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1B4FD1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#research">Skip to research</a>
+<div class="friends-bar" id="friendsBar" hidden>Private preview for friends. Please don't share the link or the access code.</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Traders Compass home">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1B4FD1"/><circle cx="16" cy="16" r="10" fill="none" stroke="#fff" stroke-width="2"/><path d="M16 7 L19.5 16 L16 25 L12.5 16 Z" fill="#fff"/><path d="M16 16 L19.5 16 L16 25 Z" fill="#9DB8F5"/></svg>
+      Traders Compass
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#sizes">Sizes</a>
+      <a href="#research">Research</a>
+      <a href="#guide">Guide</a>
+      <a id="feedbackLink" href="#" target="_blank" rel="noopener" hidden>Feedback</a>
+      <a href="/about.html" class="keep">About</a>
+    </nav>
+    <button class="tbtn" id="themeBtn" type="button" aria-pressed="false">Dark mode</button>
+  </div>
+</header>
+
+<div class="tape" id="tape" aria-label="Market overview"></div>
+
+<main>
+  <section class="hero wrap">
+    <h1>Research a trade before you place it.</h1>
+    <p>Pick a company size, open any share, and see its chart, technicals, financials and news in one place. Then work out how much you could lose and talk it through with the guide.</p>
+    <div class="pills">
+      <span class="pill">Free to use</span>
+      <span class="pill plain">General information only, not financial advice</span>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="sizes" aria-labelledby="sizesH">
+    <h2 id="sizesH">Start with a size</h2>
+    <p class="lead">Smaller companies tend to swing more and are harder to exit. Larger ones tend to be steadier. Choose a group to see example symbols, then open any of them below.</p>
+    <div class="tiers" id="tiers"></div>
+    <p class="note">The symbols are examples to start your own research. They are not recommendations, and a company's size changes over time. You can also open any symbol in the box below.</p>
+  </section>
+
+  <div class="wrap work" id="research">
+    <div class="main-col">
+      <section class="panel" aria-labelledby="symTitle">
+        <div class="symhead">
+          <div>
+            <h2 id="symTitle">Research</h2>
+            <p id="symSub">Choose a symbol above or type one.</p>
+          </div>
+          <form class="symform" id="symForm" autocomplete="off">
+            <label class="sr" for="symIn">Symbol</label>
+            <input id="symIn" maxlength="30" placeholder="e.g. AAPL or ASX:BHP" spellcheck="false" autocapitalize="characters">
+            <button class="btn" type="submit">Open</button>
+          </form>
+        </div>
+        <p class="err" id="symErr" role="alert" hidden></p>
+        <div class="tv-info" id="tvInfo"></div>
+        <div class="tabs" role="tablist" aria-label="Research views" id="tabs">
+          <button role="tab" id="tab-chart" data-tab="chart" aria-selected="true" aria-controls="tvMain" type="button">Chart</button>
+          <button role="tab" id="tab-technicals" data-tab="technicals" aria-selected="false" aria-controls="tvMain" tabindex="-1" type="button">Technicals</button>
+          <button role="tab" id="tab-company" data-tab="company" aria-selected="false" aria-controls="tvMain" tabindex="-1" type="button">Company</button>
+          <button role="tab" id="tab-financials" data-tab="financials" aria-selected="false" aria-controls="tvMain" tabindex="-1" type="button">Financials</button>
+          <button role="tab" id="tab-news" data-tab="news" aria-selected="false" aria-controls="tvMain" tabindex="-1" type="button">News</button>
+        </div>
+        <p class="fine" id="tabNote" hidden>These readings are a summary of standard chart indicators. They are not a recommendation to buy or sell, and indicators often disagree with each other.</p>
+        <div class="tv-main" id="tvMain" role="tabpanel" aria-labelledby="tab-chart" tabindex="0"></div>
+        <p class="fine"><a id="tvLink" href="https://www.tradingview.com/" target="_blank" rel="noopener">Open this symbol on TradingView</a>. Prices may be delayed. Check the price with your broker before you trade.</p>
+      </section>
+
+      <div class="tools">
+        <section class="panel" aria-labelledby="calcH">
+          <h3 id="calcH">Position size</h3>
+          <p class="sub">Work out how many shares keep a loss to an amount you choose. Read the entry price from the chart above.</p>
+          <div class="fields">
+            <div class="field"><label for="acct">Trading money ($)</label><input id="acct" type="number" min="0" step="any" inputmode="decimal" placeholder="2500"></div>
+            <div class="field"><label for="riskPct">Risk per trade (%)</label><input id="riskPct" type="number" min="0" max="100" step="any" inputmode="decimal" value="1"></div>
+            <div class="field"><label for="entry">Entry price ($)</label><input id="entry" type="number" min="0" step="any" inputmode="decimal" placeholder="100.00"></div>
+            <div class="field"><label for="stop">Stop price ($)</label><input id="stop" type="number" min="0" step="any" inputmode="decimal" placeholder="95.00"></div>
+            <div class="field"><label for="target">Target price ($, optional)</label><input id="target" type="number" min="0" step="any" inputmode="decimal" placeholder="115.00"></div>
+          </div>
+          <div class="out" id="calcOut" aria-live="polite"></div>
+        </section>
+        <section class="panel" aria-labelledby="chkH">
+          <h3 id="chkH">Before you trade</h3>
+          <p class="sub">Tick each one only when you can answer it.</p>
+          <ul class="checks">
+            <li><label><input type="checkbox"> I know when the next earnings report is due.</label></li>
+            <li><label><input type="checkbox"> I checked it trades enough volume for me to exit quickly.</label></li>
+            <li><label><input type="checkbox"> I know the price where I will admit I was wrong.</label></li>
+            <li><label><input type="checkbox"> I counted brokerage fees and the buy/sell spread.</label></li>
+            <li><label><input type="checkbox"> I can afford to lose this money.</label></li>
+            <li><label><input type="checkbox"> I can say why I am making this trade.</label></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <aside class="panel guide" id="guide" aria-labelledby="guideH">
+      <div class="gh">
+        <h2 id="guideH">Compass Guide</h2>
+        <span class="pill plain">Not financial advice</span>
+      </div>
+      <div class="gp">
+        <div class="field"><label for="pExp">Your experience</label>
+          <select id="pExp"><option value="new" selected>New to trading</option><option value="some">Some trades made</option><option value="experienced">Experienced</option></select></div>
+        <div class="field"><label for="pMoney">Trading money ($)</label><input id="pMoney" type="number" min="0" step="any" inputmode="decimal" placeholder="Optional"></div>
+        <div class="field" data-preview hidden><label for="pHor">Time frame</label>
+          <select id="pHor"><option value="days">Days to weeks</option><option value="months" selected>Months</option><option value="years">Years</option></select></div>
+        <div class="field" data-preview hidden><label for="pCom">Comfort with losses</label>
+          <select id="pCom"><option value="low" selected>Low</option><option value="medium">Medium</option><option value="high">High</option></select></div>
+        <p class="hint">Used to pitch explanations and size examples. Don't enter personal details in the chat.</p>
+      </div>
+      <p class="suggest" id="suggest" data-preview hidden></p>
+      <div class="log" id="log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation with the guide"></div>
+      <div class="gc" id="starters"></div>
+      <form class="ask" id="askForm" autocomplete="off">
+        <label class="sr" for="askIn">Ask the guide</label>
+        <input id="askIn" maxlength="1200" placeholder="Ask about risk, position size, fees...">
+        <button class="btn" id="askBtn" type="submit">Ask</button>
+      </form>
+      <p class="gfoot">The guide is an AI and can make mistakes. It explains ideas and does the maths. It will not tell you what to buy or sell.</p>
+    </aside>
+  </div>
+</main>
+
+<a class="fab" href="#guide">Ask the guide</a>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>General information only.</strong> Traders Compass provides general information and education. It is not financial product advice and does not take your objectives, financial situation or needs into account. Trading and investing carry risk, including losing more than you put in. Past performance does not predict future results.</p>
+    <p data-preview hidden>Friends preview: the size-group note uses your answers loosely to describe how each group tends to behave. It is still general information, not advice.</p>
+    <p>Charts and market data are provided by TradingView and may be delayed. Check prices with your broker.</p>
+    <nav aria-label="Footer">
+      <a href="/about.html">About</a>
+      <a href="/about.html#advice">Not financial advice</a>
+      <a href="/about.html#privacy">Privacy</a>
+      <a href="/about.html#terms">Terms of use</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/config.js"></script>
+<script src="/watchlists.js"></script>
+<script src="/app.js" defer></script>
+</body>
+</html>
